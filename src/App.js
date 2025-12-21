@@ -7,10 +7,18 @@ export default function App() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-    // Simulate loading for animations
-    setTimeout(() => setIsLoaded(true), 100);
-  }, [activeTab]);
+  setMobileMenuOpen(false);
+  setIsLoaded(true)
+  // Close mobile menu when clicking outside
+  const handleClickOutside = (event) => {
+    if (mobileMenuOpen && !event.target.closest('.navbar')) {
+      setMobileMenuOpen(false);
+    }
+  };
+  
+  document.addEventListener('click', handleClickOutside);
+  return () => document.removeEventListener('click', handleClickOutside);
+}, [activeTab, mobileMenuOpen]);
 
   const renderContent = () => {
     switch (activeTab) {
@@ -28,7 +36,7 @@ export default function App() {
                         </div>
                       </div>
                       <div className="avatar-badge">
-                        <span>Student • Developer • Innovator</span>
+                        <span>Student • Developer • Researcher</span>
                       </div>
                     </div>
                     
@@ -517,6 +525,158 @@ export default function App() {
           </div>
         );
       
+        case "research":
+          return (
+            <div className="research-section">
+              <div className="container">
+                <div className="page-header">
+                  <h1 className="page-title">Research</h1>
+                  <p className="page-subtitle">My academic research and publications</p>
+                </div>
+                
+                <div className="research-content">
+                  <div className="content-card large">
+                    <div className="card-header">
+                      <div className="card-icon">🔬</div>
+                      <h3>Research Interests</h3>
+                    </div>
+                    <div className="card-body">
+                      <div className="research-interests">
+                        <div className="interest-category">
+                          <h4>Machine Learning</h4>
+                          <p>Exploring applications of neural networks and deep learning algorithms</p>
+                        </div>
+                        <div className="interest-category">
+                          <h4>Cybersecurity</h4>
+                          <p>Investigate digital vulnerabities and design creative defense mechanisms to protect systems</p>
+                        </div>
+                        <div className="interest-category">
+                          <h4>Data Science</h4>
+                          <p>Statistical analysis and predictive modeling</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="research-content">
+                    <div className="research-grid">
+                      {/* Current Research Card */}
+                      <div className="content-card">
+                        <div className="card-header">
+                          <div className="card-icon">📚</div>
+                          <h3>Current Research</h3>
+                        </div>
+                        <div className="card-body">
+                          <div className="publication-list">
+                            <div className="publication">
+                              <h4>Chronic Kidney Disease Prediction Model and Stage Classification</h4>
+                              <p>
+                                Working with various different machine learning models including Linear Regression and XGBoost to predict future emergance of CKD and current CKD stage.
+                                This research focuses on using machine learning techniques to further our understanding of CKD.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Previous Research Card */}
+                      <div className="content-card">
+                        <div className="card-header">
+                          <div className="card-icon">🔬</div>
+                          <h3>Previous Research</h3>
+                        </div>
+                        <div className="card-body">
+                          <div className="publication-list">
+                            <div className="publication">
+                              <h4>Multiclass Disease Classification using Deep Neural Networks and Autoencoders</h4>
+                              <p className="publication-meta">Computational Biology Research • 2025</p>
+                              <p>
+                                Developing predictive models for disease detection using machine learning algorithms. 
+                                This research focuses on improving diagnostic accuracy through data-driven approaches.
+                              </p>
+                              <a 
+                                href="/Disease_Prediction_Research_Project (10).pdf" 
+                                className="btn-primary small"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ marginTop: '1rem', display: 'inline-block' }}
+                              >
+                                <svg className="download-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  <path d="M12 15V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                                View Research Paper (PDF)
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+
+        case "blog":
+          return (
+            <div className="blog-section">
+              <div className="container">
+                <div className="page-header">
+                  <h1 className="page-title">Blog</h1>
+                  <p className="page-subtitle">Thoughts, tutorials, and updates</p>
+                </div>
+                
+                <div className="blog-content">
+                  <div className="content-card large">
+                    <div className="card-header">
+                      <div className="card-icon">✍️</div>
+                      <h3>Latest Posts</h3>
+                    </div>
+                    <div className="card-body">
+                      <div className="blog-posts">
+                        <div className="blog-post">
+                          <div className="post-header">
+                            <h4>Getting Started with Machine Learning</h4>
+                            <span className="post-date">March 2024</span>
+                          </div>
+                          <p>A beginner's guide to understanding machine learning concepts and building your first model.</p>
+                          <div className="post-tags">
+                            <span className="tag">ML</span>
+                            <span className="tag">Beginner</span>
+                          </div>
+                        </div>
+                        
+                        <div className="blog-post">
+                          <div className="post-header">
+                            <h4>Competitive Programming Tips</h4>
+                            <span className="post-date">February 2024</span>
+                          </div>
+                          <p>Strategies and techniques I've learned from participating in USACO and other coding competitions.</p>
+                          <div className="post-tags">
+                            <span className="tag">Competitive</span>
+                            <span className="tag">C++</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="content-card">
+                    <div className="card-header">
+                      <div className="card-icon">📚</div>
+                      <h3>Coming Soon</h3>
+                    </div>
+                    <div className="card-body">
+                      <p>More blog posts about web development, project experiences, and technology insights coming regularly!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+
       case "resume":
         return (
           <div className="resume-section">
@@ -661,7 +821,7 @@ export default function App() {
               <span className="logo-dot"></span>
             </div>
             <div className="nav-menu">
-              {["home", "about", "projects", "resume", "contact"].map((tab) => (
+              {["home", "about", "projects", "research", "blog", "resume", "contact"].map((tab) => (
                 <button
                   key={tab}
                   className={`nav-item ${activeTab === tab ? "active" : ""}`}
@@ -686,7 +846,7 @@ export default function App() {
         </div>
         
         <div className={`mobile-nav ${mobileMenuOpen ? "open" : ""}`}>
-          {["home", "about", "projects", "resume", "contact"].map((tab) => (
+          {["home", "about", "projects", "research", "blog", "resume", "contact"].map((tab) => (
             <button
               key={tab}
               className={`mobile-nav-item ${activeTab === tab ? "active" : ""}`}

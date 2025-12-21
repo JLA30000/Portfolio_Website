@@ -1613,3 +1613,246 @@ a:focus {
     text-decoration: underline !important;
   }
 }
+
+/* ==========================================================================
+   Research Section
+   ========================================================================== */
+
+.research-section {
+  padding: 4rem 0;
+}
+
+.research-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.research-interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.interest-category {
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  transition: var(--transition);
+}
+
+.interest-category:hover {
+  border-color: var(--secondary-light);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.interest-category h4 {
+  color: var(--secondary);
+  margin-bottom: 1rem;
+}
+
+.interest-category p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.publication-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.publication {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.publication:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.publication h4 {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.publication-meta {
+  color: var(--text-tertiary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.publication p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* ==========================================================================
+   Blog Section
+   ========================================================================== */
+
+.blog-section {
+  padding: 4rem 0;
+}
+
+.blog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.blog-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.blog-post {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.blog-post:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.post-header h4 {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.post-date {
+  color: var(--text-tertiary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.blog-post p {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+.post-tags {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.tag {
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Fix Mobile Navigation
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none !important;
+  }
+  
+  .mobile-menu-toggle {
+    display: block !important;
+  }
+  
+  .mobile-nav {
+    display: flex !important;
+  }
+  
+  /* Fix for too many tabs on mobile */
+  .nav-item {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .mobile-nav-item {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Further adjust for very small screens */
+  .nav-item {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  
+  /* Make sure mobile menu opens properly */
+  .mobile-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    z-index: 999;
+  }
+  
+  .mobile-nav.open {
+    display: flex !important;
+  }
+}
+
+/* Add to your App.css research section styles */
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+}
+
+/* If you want them side by side on desktop, stacked on mobile */
+@media (min-width: 768px) {
+  .research-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* For better spacing in the cards */
+.research-grid .content-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.research-grid .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.research-grid .publication-list {
+  flex: 1;
+}
+
+/* Button styling */
+.btn-primary.small {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  min-height: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.btn-primary.small .download-icon {
+  width: 16px;
+  height: 16px;
+}
