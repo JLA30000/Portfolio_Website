@@ -1,14 +1,27 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect } from "react";
 import "./App.css";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
 
-  useEffect(() => {
+useLayoutEffect(() => {
   setMobileMenuOpen(false);
-  setIsLoaded(true)
+  setIsLoaded(true);
+  if (activeTab === "home") {
+    setHeroVisible(true);
+  }
+  requestAnimationFrame(() => {
+    const scrollingElement = document.scrollingElement || document.documentElement;
+    scrollingElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo(0, 0);
+  });
+}, [activeTab]);
+
+useEffect(() => {
   // Close mobile menu when clicking outside
   const handleClickOutside = (event) => {
     if (mobileMenuOpen && !event.target.closest('.navbar')) {
@@ -18,7 +31,7 @@ export default function App() {
   
   document.addEventListener('click', handleClickOutside);
   return () => document.removeEventListener('click', handleClickOutside);
-}, [activeTab, mobileMenuOpen]);
+}, [mobileMenuOpen]);
 
   const renderContent = () => {
     switch (activeTab) {
@@ -67,16 +80,47 @@ export default function App() {
                 </div>
                 
                 <div className="right-panel">
-                  <div className="welcome-section">
-                    <div className="tagline">
-                      <span>Student & Developer</span>
+                  {heroVisible && (
+                    <div className="hero-media">
+                      <img
+                        src="/ai-hero.png"
+                        alt="AI-inspired portrait"
+                        className="hero-image"
+                        loading="lazy"
+                        onError={() => setHeroVisible(false)}
+                      />
                     </div>
-                    <h1 className="main-title">
-                      Hello, I'm <span className="highlight">Ryan Zhu</span>
-                    </h1>
-                    <p className="intro-lead">
-                      Passionate about technology, innovation, and solving complex problems through code.
-                    </p>
+                  )}
+                  <div className="home-intro">
+                    <div className="welcome-section">
+                      <div className="tagline">
+                        <span>Student & Developer</span>
+                      </div>
+                      <h1 className="main-title">
+                        Hello, I'm <span className="highlight">Ryan Zhu</span>
+                      </h1>
+                      <p className="intro-lead">
+                        Passionate about technology, innovation, and solving complex problems through code.
+                      </p>
+                    </div>
+
+                    <div className="cta-section">
+                      <button 
+                        onClick={() => setActiveTab("projects")}
+                        className="btn-primary"
+                      >
+                        <span>View My Projects</span>
+                        <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                      <button 
+                        onClick={() => setActiveTab("contact")}
+                        className="btn-outline"
+                      >
+                        Get In Touch
+                      </button>
+                    </div>
                   </div>
                   
                   <div className="content-sections">
@@ -173,24 +217,6 @@ export default function App() {
                       </div>
                     </section>
                   </div>
-                  
-                  <div className="cta-section">
-                    <button 
-                      onClick={() => setActiveTab("projects")}
-                      className="btn-primary"
-                    >
-                      <span>View My Projects</span>
-                      <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </button>
-                    <button 
-                      onClick={() => setActiveTab("contact")}
-                      className="btn-outline"
-                    >
-                      Get In Touch
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>
@@ -201,13 +227,15 @@ export default function App() {
         return (
           <div className="about-section">
             <div className="container">
-              <div className="page-header">
-                <h1 className="page-title">About Me</h1>
-                <p className="page-subtitle">Learn more about my journey, skills, and experience</p>
+              <div className="section-intro single">
+                <div className="page-header">
+                  <h1 className="page-title">About Me</h1>
+                  <p className="page-subtitle">Learn more about my journey, skills, and experience</p>
+                </div>
               </div>
               
               <div className="content-wrapper">
-                <div className="main-content">
+                <div className="about-main">
                   <div className="content-card large">
                     <div className="card-header">
                       <div className="card-icon">📖</div>
@@ -225,6 +253,13 @@ export default function App() {
                           I've completed two internships and participated in several computer science summer programs, which 
                           have helped me grow my skills and gain valuable real-world experience.
                         </p>
+                        <img
+                          src="/images/about-studio.jpg"
+                          alt="Workspace with modern hardware"
+                          className="inline-image wide"
+                          loading="lazy"
+                          onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                        />
                         <p>
                           In my free time, I spend countless hours doing competitive programming and building cool projects 
                           that challenge me to learn and create. When I'm not coding, I love playing soccer to stay active 
@@ -416,12 +451,30 @@ export default function App() {
         return (
           <div className="projects-section">
             <div className="container">
-              <div className="page-header">
-                <h1 className="page-title">Projects</h1>
-                <p className="page-subtitle">Explore my latest work and technical solutions</p>
+              <div className="section-intro">
+                <div className="page-header">
+                  <h1 className="page-title">Projects</h1>
+                  <p className="page-subtitle">Explore my latest work and technical solutions</p>
+                </div>
+                <div className="section-intro-visual">
+                    <img
+                      src="/images/projects-showcase.jpg"
+                      alt="Project dashboard preview"
+                      className="section-hero-image"
+                      loading="lazy"
+                      onError={(event) => {
+                        if (event.currentTarget.parentElement) {
+                          event.currentTarget.parentElement.style.display = 'none';
+                        }
+                        if (event.currentTarget.closest('.section-intro')) {
+                          event.currentTarget.closest('.section-intro').classList.add('single');
+                        }
+                      }}
+                    />
+                </div>
               </div>
               
-              <div className="project-card">
+              <div className="project-card featured">
                   <div className="project-header">
                     <div className="project-icon">
                       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -571,9 +624,27 @@ export default function App() {
           return (
             <div className="research-section">
               <div className="container">
-                <div className="page-header">
-                  <h1 className="page-title">Research</h1>
-                  <p className="page-subtitle">My academic research and publications</p>
+                <div className="section-intro">
+                  <div className="page-header">
+                    <h1 className="page-title">Research</h1>
+                    <p className="page-subtitle">My academic research and publications</p>
+                  </div>
+                  <div className="section-intro-visual">
+                    <img
+                      src="/images/research-visual.jpg"
+                      alt="Abstract data visualization"
+                      className="section-hero-image"
+                      loading="lazy"
+                      onError={(event) => {
+                        if (event.currentTarget.parentElement) {
+                          event.currentTarget.parentElement.style.display = 'none';
+                        }
+                        if (event.currentTarget.closest('.section-intro')) {
+                          event.currentTarget.closest('.section-intro').classList.add('single');
+                        }
+                      }}
+                    />
+                  </div>
                 </div>
                 
                 <div className="research-content">
@@ -665,9 +736,27 @@ export default function App() {
           return (
             <div className="blog-section">
               <div className="container">
-                <div className="page-header">
-                  <h1 className="page-title">Blog</h1>
-                  <p className="page-subtitle">Thoughts, tutorials, and updates</p>
+                <div className="section-intro">
+                  <div className="page-header">
+                    <h1 className="page-title">Blog</h1>
+                    <p className="page-subtitle">Thoughts, tutorials, and updates</p>
+                  </div>
+                  <div className="section-intro-visual">
+                    <img
+                      src="/images/blog-abstract.jpg"
+                      alt="Abstract blog visualization"
+                      className="section-hero-image compact"
+                      loading="lazy"
+                      onError={(event) => {
+                        if (event.currentTarget.parentElement) {
+                          event.currentTarget.parentElement.style.display = 'none';
+                        }
+                        if (event.currentTarget.closest('.section-intro')) {
+                          event.currentTarget.closest('.section-intro').classList.add('single');
+                        }
+                      }}
+                    />
+                  </div>
                 </div>
                 
                 <div className="blog-content">
@@ -723,9 +812,27 @@ export default function App() {
         return (
           <div className="resume-section">
             <div className="container">
-              <div className="page-header">
-                <h1 className="page-title">Resume</h1>
-                <p className="page-subtitle">Download my comprehensive resume for detailed experience</p>
+              <div className="section-intro">
+                <div className="page-header">
+                  <h1 className="page-title">Resume</h1>
+                  <p className="page-subtitle">Download my comprehensive resume for detailed experience</p>
+                </div>
+                <div className="section-intro-visual">
+                    <img
+                      src="/images/resume-visual.jpg"
+                      alt="Resume preview layout"
+                      className="section-hero-image compact"
+                      loading="lazy"
+                      onError={(event) => {
+                        if (event.currentTarget.parentElement) {
+                          event.currentTarget.parentElement.style.display = 'none';
+                        }
+                        if (event.currentTarget.closest('.section-intro')) {
+                          event.currentTarget.closest('.section-intro').classList.add('single');
+                        }
+                      }}
+                    />
+                </div>
               </div>
               
               <div className="resume-content">
@@ -737,7 +844,7 @@ export default function App() {
                     </p>
                     
                     <div className="resume-sections">
-                      <div className="resume-section">
+                      <div className="resume-block">
                         <h4>Education</h4>
                         <ul>
                           <li><strong>Redmond High School</strong> (2023-2027) - GPA: 4.0/4.0</li>
@@ -746,7 +853,7 @@ export default function App() {
                         </ul>
                       </div>
                       
-                      <div className="resume-section">
+                      <div className="resume-block">
                         <h4>Computer Skills</h4>
                         <ul>
                           <li><strong>Programming:</strong> C++, Java, Python, JavaScript, HTML/CSS</li>
@@ -782,9 +889,27 @@ export default function App() {
         return (
           <div className="contact-section">
             <div className="container">
-              <div className="page-header">
-                <h1 className="page-title">Get In Touch</h1>
-                <p className="page-subtitle">Let's connect and discuss opportunities</p>
+              <div className="section-intro">
+                <div className="page-header">
+                  <h1 className="page-title">Get In Touch</h1>
+                  <p className="page-subtitle">Let's connect and discuss opportunities</p>
+                </div>
+                <div className="section-intro-visual">
+                    <img
+                      src="/images/contact-abstract.jpg"
+                      alt="Contact and collaboration visual"
+                      className="section-hero-image compact"
+                      loading="lazy"
+                      onError={(event) => {
+                        if (event.currentTarget.parentElement) {
+                          event.currentTarget.parentElement.style.display = 'none';
+                        }
+                        if (event.currentTarget.closest('.section-intro')) {
+                          event.currentTarget.closest('.section-intro').classList.add('single');
+                        }
+                      }}
+                    />
+                </div>
               </div>
               
               <div className="contact-content">
@@ -900,7 +1025,7 @@ export default function App() {
         </div>
       </nav>
 
-      <main className="main-content">
+      <main className="main-content" key={activeTab}>
         {renderContent()}
       </main>
     </div>
